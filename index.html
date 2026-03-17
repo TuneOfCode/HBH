@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday Beiu 🎂</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Great+Vibes&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="fireworks-canvas"></canvas>
+
+    <div class="hearts-bg" id="hearts-bg"></div>
+
+    <div class="wrapper">
+      <!-- HERO -->
+      <div class="hero">
+        <p class="hero-label">✦ Happy Birthday ✦</p>
+        <h1 class="hero-name">Beiu</h1>
+        <p class="hero-subtitle">Sinh nhật đầu tiên bên nhau 🎂</p>
+      </div>
+
+      <!-- CAKE SVG -->
+      <div class="cake-section">
+        <svg
+          class="cake-svg"
+          width="160"
+          height="180"
+          viewBox="0 0 160 180"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <!-- Plate -->
+          <ellipse
+            cx="80"
+            cy="162"
+            rx="72"
+            ry="10"
+            fill="rgba(212,168,85,0.3)"
+          />
+          <!-- Cake base layer -->
+          <rect x="16" y="110" width="128" height="50" rx="10" fill="#7a0010" />
+          <rect x="16" y="106" width="128" height="12" rx="4" fill="#a0001a" />
+          <!-- Middle layer -->
+          <rect x="24" y="72" width="112" height="42" rx="8" fill="#c0152a" />
+          <rect x="24" y="68" width="112" height="12" rx="4" fill="#e8253e" />
+          <!-- Top layer -->
+          <rect x="36" y="42" width="88" height="34" rx="8" fill="#c0152a" />
+          <rect x="36" y="38" width="88" height="12" rx="4" fill="#e8253e" />
+          <!-- Frosting drips -->
+          <path
+            d="M36 50 Q44 60 52 50 Q60 60 68 50 Q76 60 84 50 Q92 60 100 50 Q108 60 116 50 Q124 60 124 50"
+            stroke="rgba(255,200,200,0.5)"
+            stroke-width="3"
+            fill="none"
+          />
+          <!-- Gold dots decoration -->
+          <circle cx="50" cy="90" r="3" fill="#d4a855" />
+          <circle cx="80" cy="86" r="3" fill="#d4a855" />
+          <circle cx="110" cy="90" r="3" fill="#d4a855" />
+          <circle cx="40" cy="130" r="3" fill="#d4a855" />
+          <circle cx="80" cy="126" r="4" fill="#d4a855" />
+          <circle cx="120" cy="130" r="3" fill="#d4a855" />
+          <!-- Candles -->
+          <rect x="56" y="20" width="6" height="24" rx="3" fill="#f0c87a" />
+          <rect x="77" y="14" width="6" height="28" rx="3" fill="#f0c87a" />
+          <rect x="98" y="20" width="6" height="24" rx="3" fill="#f0c87a" />
+          <!-- Flames -->
+          <ellipse
+            class="candle-flame"
+            cx="59"
+            cy="16"
+            rx="5"
+            ry="7"
+            fill="#ff6b35"
+            opacity="0.9"
+          />
+          <ellipse
+            class="candle-flame"
+            cx="80"
+            cy="10"
+            rx="5"
+            ry="7"
+            fill="#ff6b35"
+            opacity="0.9"
+            style="animation-delay: 0.1s"
+          />
+          <ellipse
+            class="candle-flame"
+            cx="101"
+            cy="16"
+            rx="5"
+            ry="7"
+            fill="#ff6b35"
+            opacity="0.9"
+            style="animation-delay: 0.2s"
+          />
+          <ellipse cx="59" cy="17" rx="2.5" ry="4" fill="#ffe066" />
+          <ellipse cx="80" cy="11" rx="2.5" ry="4" fill="#ffe066" />
+          <ellipse cx="101" cy="17" rx="2.5" ry="4" fill="#ffe066" />
+        </svg>
+      </div>
+
+      <!-- DIVIDER -->
+      <div class="divider">
+        <div class="divider-line"></div>
+        <span class="divider-icon">♥</span>
+        <div class="divider-line"></div>
+      </div>
+
+      <!-- COUNTDOWN: age timer -->
+      <div class="countdown-section">
+        <p class="countdown-label">✦ Tuổi mới của em ✦</p>
+        <div class="countdown-grid" id="countdown-grid">
+          <div class="countdown-box">
+            <span class="countdown-num" id="cd-days">00</span>
+            <span class="countdown-unit">Ngày</span>
+          </div>
+          <div class="countdown-box">
+            <span class="countdown-num" id="cd-hours">00</span>
+            <span class="countdown-unit">Giờ</span>
+          </div>
+          <div class="countdown-box">
+            <span class="countdown-num" id="cd-mins">00</span>
+            <span class="countdown-unit">Phút</span>
+          </div>
+          <div class="countdown-box">
+            <span class="countdown-num" id="cd-secs">00</span>
+            <span class="countdown-unit">Giây</span>
+          </div>
+        </div>
+        <p
+          style="
+            margin-top: 16px;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            opacity: 0.55;
+          "
+        >
+          Em đã bước vào tuổi mới được
+        </p>
+      </div>
+
+      <!-- MESSAGE CARD -->
+      <div class="message-section">
+        <div class="message-card">
+          <p class="message-text">
+            Hôm nay là sinh nhật đầu tiên của em mà anh đến.<br /><br />
+            Và anh muốn được lặp lại điều đó mãi mãi.<br /><br />
+            Em là điều tuyệt vời nhất trong cuộc đời anh.<br /><br />
+            Anh yêu em ❤️
+          </p>
+          <p class="message-sig">Người yêu của em</p>
+        </div>
+      </div>
+
+      <!-- HEARTS ROW -->
+      <div class="hearts-row">
+        <span class="heart-beat">❤️</span>
+        <span class="heart-beat">🌹</span>
+        <span class="heart-beat">❤️</span>
+        <span class="heart-beat">🌹</span>
+        <span class="heart-beat">❤️</span>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="footer">
+        <p class="footer-text">✦ Made with love, just for you ✦</p>
+      </div>
+    </div>
+
+    <!-- MUSIC BUTTON -->
+    <button class="music-btn" id="music-btn" title="Bật/tắt nhạc">🎵</button>
+
+    <!-- AUDIO: gentle piano birthday melody via Web Audio API -->
+    <script src="script.js"></script>
+  </body>
+</html>
